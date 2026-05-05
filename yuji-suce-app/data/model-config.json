@@ -1,0 +1,5 @@
+{
+  "apiKey": "sk-18f126c62f694cd2872fa0bdb107b4dc",
+  "baseUrl": "https://api.deepseek.com",
+  "model": "deepseek-v4-pro"
+}

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理后台 - 你的号码优秀吗？</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dunhuang-bg"></div>
+    
+    <div class="container">
+        <header class="header">
+            <div class="lotus-decoration"></div>
+            <h1 class="main-title">管理后台</h1>
+            <p class="subtitle">用户管理</p>
+            <div class="lotus-decoration"></div>
+        </header>
+
+        <nav class="nav-bar">
+            <a href="index.html" class="nav-btn">返回首页</a>
+            <button class="nav-btn" id="logoutBtn">退出登录</button>
+        </nav>
+
+        <main class="main-content">
+            <section class="admin-section">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="icon">👥</span>
+                        <h2>用户列表</h2>
+                        <span class="user-count" id="userCount">加载中...</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="users-list" id="usersList">
+                            <div class="loading">
+                                <div class="loading-spinner"></div>
+                                <p>正在加载用户数据...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>管理后台 - 你的号码优秀吗？</p>
+        </footer>
+    </div>
+
+    <style>
+        .nav-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .user-count {
+            margin-left: auto;
+            padding: 5px 15px;
+            background: rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--dunhuang-gold);
+        }
+        .users-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .user-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        .user-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--dunhuang-gold);
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        .user-details {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        .user-name {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--dunhuang-cream);
+        }
+        .user-meta {
+            font-size: 0.85rem;
+            color: rgba(245, 230, 211, 0.6);
+        }
+        .user-badge {
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border-radius: 15px;
+            letter-spacing: 1px;
+        }
+        .user-badge.admin {
+            background: rgba(212, 175, 55, 0.3);
+            color: var(--dunhuang-gold);
+        }
+        .user-badge.normal {
+            background: rgba(158, 158, 158, 0.2);
+            color: #9E9E9E;
+        }
+        .delete-btn {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            background: rgba(244, 67, 54, 0.2);
+            border: 1px solid var(--unlucky-star);
+            border-radius: 20px;
+            color: var(--unlucky-star);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .delete-btn:hover {
+            background: rgba(244, 67, 54, 0.3);
+        }
+        .delete-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .no-users {
+            text-align: center;
+            padding: 40px;
+            color: rgba(245, 230, 211, 0.6);
+        }
+        .error-message {
+            padding: 15px;
+            background: rgba(244, 67, 54, 0.2);
+            border: 1px solid var(--unlucky-star);
+            border-radius: 8px;
+            color: var(--unlucky-star);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+    </style>
+
+    <script src="admin.js"></script>
+</body>
+</html>

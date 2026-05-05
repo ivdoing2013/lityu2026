@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>前世查询 - 你的号码优秀吗？</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dunhuang-bg"></div>
+    
+    <div class="container">
+        <div class="top-notice">
+            <p>此功能需要注册登录后使用</p>
+        </div>
+
+        <div class="login-notice" id="loginNotice">
+            此功能需要 <a href="login.html">登录</a> 后使用
+        </div>
+
+        <header class="header">
+            <div class="lotus-decoration"></div>
+            <h1 class="main-title">前世查询</h1>
+            <p class="subtitle">穿越时空，探索前世</p>
+            <p class="tagline">回溯前世，明了今生</p>
+            <div class="lotus-decoration"></div>
+        </header>
+
+        <nav class="nav-bar">
+            <a href="index.html" class="nav-btn">返回主页</a>
+        </nav>
+
+        <main class="main-content">
+            <section class="past-life-input-section">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="icon">✨</span>
+                        <h2>输入今生手机号码</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="input-group">
+                            <input type="tel" id="pastLifePhoneNumber" maxlength="11" placeholder="请输入11位手机号码" />
+                            <div class="phone-display" id="pastLifePhoneDisplay"></div>
+                        </div>
+
+                        <div class="past-life-hint">
+                            <p>根据您的手机号码，系统将自动转换为前世号码进行分析</p>
+                        </div>
+
+                        <button class="past-life-analyze-btn" id="pastLifeAnalyzeBtn">
+                            <span class="btn-text">查看前世</span>
+                            <span class="btn-icon">🔮</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="past-life-result-section" id="pastLifeResultSection" style="display: none;">
+                <div class="card result-card">
+                    <div class="card-header">
+                        <span class="icon">📜</span>
+                        <h2>前世分析结果</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="number-conversion">
+                            <div class="conversion-item">
+                                <span class="conversion-label">今生号码</span>
+                                <span class="conversion-value" id="originalPhone"></span>
+                            </div>
+                            <div class="conversion-arrow">↓</div>
+                            <div class="conversion-item">
+                                <span class="conversion-label">前世号码</span>
+                                <span class="conversion-value" id="pastLifePhone"></span>
+                            </div>
+                        </div>
+
+                        <div class="score-section">
+                            <div class="score-circle">
+                                <div class="score-value" id="pastLifeScoreValue">--</div>
+                                <div class="score-label">前世能量</div>
+                            </div>
+                            <div class="rating-badge" id="pastLifeRatingBadge">--</div>
+                        </div>
+
+                        <div class="star-sequence" id="pastLifeStarSequence"></div>
+
+                        <div class="structure-section" id="pastLifeStructureSection" style="display: none;">
+                            <h3>🏗️ 前世吉祥结构</h3>
+                            <div class="structure-rating" id="pastLifeStructureRating">结构评级：--</div>
+                            <div class="structure-container" id="pastLifeStructureContainer"></div>
+                        </div>
+
+                        <div class="analysis-table-section">
+                            <h3>📊 前世详细分析</h3>
+                            <div class="table-container">
+                                <table class="analysis-table" id="pastLifeAnalysisTable">
+                                    <thead>
+                                        <tr>
+                                            <th>阶段</th>
+                                            <th>数字组合</th>
+                                            <th>星能量</th>
+                                            <th>类型</th>
+                                            <th>能级</th>
+                                            <th>年龄段</th>
+                                            <th>分数变化</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="pastLifeAnalysisBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="interpret-section">
+                            <h3>💫 前世解读</h3>
+                            <div class="interpret-content" id="pastLifeInterpretContent">
+                                <div class="loading">
+                                    <div class="loading-spinner"></div>
+                                    <p>正在穿越时空...</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="star-summary" id="pastLifeStarSummary"></div>
+                        
+                        <div class="download-section">
+                            <button class="download-btn" id="pastLifeDownloadBtn">
+                                <span class="btn-text">下载分析报告</span>
+                                <span class="btn-icon">📥</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>提示：前世查询仅供娱乐参考，请理性对待</p>
+        </footer>
+    </div>
+
+    <script src="past-life.js"></script>
+</body>
+</html>

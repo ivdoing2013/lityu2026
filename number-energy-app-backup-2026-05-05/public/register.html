@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册 - 你的号码优秀吗？</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dunhuang-bg"></div>
+    
+    <div class="container">
+        <header class="header">
+            <div class="lotus-decoration"></div>
+            <h1 class="main-title">用户注册</h1>
+            <p class="subtitle">开启您的数字能量之旅</p>
+            <div class="lotus-decoration"></div>
+        </header>
+
+        <main class="main-content">
+            <section class="auth-section">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="icon">📝</span>
+                        <h2>创建新账号</h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="registerForm">
+                            <div class="form-group">
+                                <label>用户名</label>
+                                <input type="text" id="username" name="username" placeholder="请输入用户名（3-20个字符）" required minlength="3" maxlength="20" />
+                            </div>
+                            <div class="form-group">
+                                <label>密码</label>
+                                <input type="password" id="password" name="password" placeholder="请输入密码（至少6个字符）" required minlength="6" />
+                            </div>
+                            <div class="form-group">
+                                <label>确认密码</label>
+                                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="请再次输入密码" required />
+                            </div>
+                            <div class="error-message" id="errorMessage" style="display: none;"></div>
+                            <button type="submit" class="auth-btn">
+                                <span class="btn-text">注册</span>
+                                <span class="btn-icon">✨</span>
+                            </button>
+                        </form>
+                        <div class="auth-link">
+                            已有账号？<a href="login.html">立即登录</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p><a href="index.html" style="color: var(--dunhuang-gold);">返回首页</a></p>
+        </footer>
+    </div>
+
+    <style>
+        .auth-section {
+            max-width: 450px;
+            margin: 0 auto;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dunhuang-cream);
+            font-size: 1rem;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 1rem;
+            font-family: inherit;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(212, 175, 55, 0.5);
+            border-radius: 8px;
+            color: var(--dunhuang-cream);
+            transition: all 0.3s ease;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--dunhuang-gold);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+        .form-group input::placeholder {
+            color: rgba(245, 230, 211, 0.5);
+        }
+        .error-message {
+            padding: 12px;
+            background: rgba(244, 67, 54, 0.2);
+            border: 1px solid var(--unlucky-star);
+            border-radius: 8px;
+            color: var(--unlucky-star);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .auth-btn {
+            width: 100%;
+            padding: 16px;
+            font-size: 1.2rem;
+            font-family: inherit;
+            background: linear-gradient(135deg, var(--dunhuang-gold) 0%, #FFD700 100%);
+            border: none;
+            border-radius: 10px;
+            color: var(--dunhuang-dark);
+            cursor: pointer;
+            font-weight: bold;
+            letter-spacing: 3px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+        .auth-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .auth-link {
+            text-align: center;
+            margin-top: 20px;
+            color: rgba(245, 230, 211, 0.7);
+        }
+        .auth-link a {
+            color: var(--dunhuang-gold);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .auth-link a:hover {
+            text-decoration: underline;
+        }
+        .success-message {
+            padding: 20px;
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid var(--lucky-star);
+            border-radius: 8px;
+            color: var(--lucky-star);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+    </style>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const errorMessage = document.getElementById('errorMessage');
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            
+            errorMessage.style.display = 'none';
+            
+            if (password !== confirmPassword) {
+                errorMessage.textContent = '两次输入的密码不一致';
+                errorMessage.style.display = 'block';
+                return;
+            }
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="btn-text">注册中...</span><span class="btn-icon">⏳</span>';
+            
+            try {
+                const response = await fetch('/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    errorMessage.className = 'success-message';
+                    errorMessage.textContent = '注册成功！正在跳转...';
+                    errorMessage.style.display = 'block';
+                    setTimeout(() => {
+                        window.location.href = '/index.html';
+                    }, 1500);
+                } else {
+                    errorMessage.className = 'error-message';
+                    errorMessage.textContent = data.error || '注册失败';
+                    errorMessage.style.display = 'block';
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<span class="btn-text">注册</span><span class="btn-icon">✨</span>';
+                }
+            } catch (error) {
+                errorMessage.className = 'error-message';
+                errorMessage.textContent = '网络错误，请稍后重试';
+                errorMessage.style.display = 'block';
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<span class="btn-text">注册</span><span class="btn-icon">✨</span>';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数字能量 - 玄之又玄，众妙之门</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dunhuang-bg"></div>
+    
+    <div class="container">
+        <header class="header">
+            <div class="lotus-decoration"></div>
+            <h1 class="main-title">数字能量</h1>
+            <p class="subtitle">玄之又玄，众妙之门</p>
+            <p class="tagline">万事不决，问大鱼</p>
+            <div class="lotus-decoration"></div>
+        </header>
+
+        <main class="main-content">
+            <section class="input-section">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="icon">📱</span>
+                        <h2>请输入手机号码</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="input-group">
+                            <input type="tel" id="phoneNumber" maxlength="11" placeholder="请输入11位手机号码" />
+                            <div class="phone-display" id="phoneDisplay"></div>
+                        </div>
+                        
+                        <div class="question-section">
+                            <label>您想了解什么？</label>
+                            <div class="question-options">
+                                <button class="question-btn" data-question="综合运势">综合运势</button>
+                                <button class="question-btn" data-question="求财">求财</button>
+                                <button class="question-btn" data-question="姻缘">姻缘</button>
+                                <button class="question-btn" data-question="事业">事业</button>
+                                <button class="question-btn" data-question="健康">健康</button>
+                            </div>
+                            <input type="text" id="customQuestion" placeholder="或输入您的问题..." />
+                        </div>
+
+                        <button class="analyze-btn" id="analyzeBtn">
+                            <span class="btn-text">开始解析</span>
+                            <span class="btn-icon">✨</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="result-section" id="resultSection" style="display: none;">
+                <div class="card result-card">
+                    <div class="card-header">
+                        <span class="icon">🔮</span>
+                        <h2>能量解析结果</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="score-section">
+                            <div class="score-circle">
+                                <div class="score-value" id="scoreValue">--</div>
+                                <div class="score-label">能量分数</div>
+                            </div>
+                            <div class="rating-badge" id="ratingBadge">--</div>
+                        </div>
+
+                        <div class="star-sequence" id="starSequence"></div>
+
+                        <div class="analysis-table-section">
+                            <h3>📊 详细分析</h3>
+                            <div class="table-container">
+                                <table class="analysis-table" id="analysisTable">
+                                    <thead>
+                                        <tr>
+                                            <th>阶段</th>
+                                            <th>数字组合</th>
+                                            <th>星能量</th>
+                                            <th>类型</th>
+                                            <th>能级</th>
+                                            <th>年龄段</th>
+                                            <th>分数变化</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="analysisBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="interpret-section">
+                            <h3>💫 大鱼解读</h3>
+                            <div class="interpret-content" id="interpretContent">
+                                <div class="loading">
+                                    <div class="loading-spinner"></div>
+                                    <p>正在为您解读...</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="star-summary" id="starSummary"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>提示：本系统采用DeepSeek支持，仅用于决策参考，请结合现实条件与专业意见综合判断。</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

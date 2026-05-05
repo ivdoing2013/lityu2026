@@ -1,0 +1,20 @@
+[package]
+name = "yuji-suce-app"
+version = "1.0.0"
+description = "极速预测（马前刻）- 结合中国传统占卜与AI的决策辅助工具"
+authors = ["极速预测团队"]
+license = "MIT"
+repository = ""
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "1.5", features = [] }
+
+[dependencies]
+tauri = { version = "1.5", features = ["shell-open", "window-all", "dialog-all", "clipboard-all"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]

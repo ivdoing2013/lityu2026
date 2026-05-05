@@ -1,0 +1,10 @@
+{
+  "name": "yuji-suce-app",
+  "version": "1.0.0",
+  "description": "极速预测（马前刻）Web App",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

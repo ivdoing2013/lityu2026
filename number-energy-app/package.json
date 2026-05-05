@@ -1,0 +1,16 @@
+{
+  "name": "number-energy-app",
+  "version": "1.0.0",
+  "description": "数字能量预测 - 玄之又玄，众妙之门",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["数字能量", "手机号码", "预测", "八星"],
+  "author": "大鱼",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.3.1"
+  }
+}

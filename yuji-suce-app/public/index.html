@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>极速预测（马前刻）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="bg-pattern"></div>
+    <main class="wrap">
+    <section class="panel">
+      <header>
+        <p class="brand">万事不决，问大鱼</p>
+        <h1>极速预测（马前刻）</h1>
+        <p class="desc" id="time-display">加载中...</p>
+        <nav class="func-nav">
+          <button class="func-tab active" data-func="maqianke">马前刻</button>
+          <button class="func-tab" data-func="shuzi">数字能量</button>
+        </nav>
+      </header>
+      <section class="card" id="auth-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-tab="login">登录</button>
+          <button class="auth-tab" data-tab="register">注册</button>
+        </div>
+
+        <form id="login-form" class="auth-form">
+          <label for="login-id">用户名/手机号</label>
+          <input id="login-id" name="loginId" type="text" maxlength="30" required placeholder="请输入用户名或手机号">
+          <label for="login-password">密码</label>
+          <input id="login-password" name="password" type="password" maxlength="60" required placeholder="请输入密码">
+          <button id="login-btn" type="submit">登录</button>
+        </form>
+
+        <form id="register-form" class="auth-form hidden">
+          <label for="register-username">用户名</label>
+          <input id="register-username" name="username" type="text" maxlength="30" required placeholder="至少2个字符">
+          <label for="register-phone">手机号</label>
+          <input id="register-phone" name="phone" type="tel" maxlength="11" required placeholder="请输入11位手机号">
+          <label for="register-password">密码</label>
+          <input id="register-password" name="password" type="password" maxlength="60" required placeholder="至少6个字符">
+          <label for="register-confirm-password">确认密码</label>
+          <input id="register-confirm-password" name="confirmPassword" type="password" maxlength="60" required placeholder="再次输入密码">
+          <button id="register-btn" type="submit">注册</button>
+        </form>
+      </section>
+
+      <section class="card" id="emergency-card">
+        <div class="emergency-header">
+          <h2>🚨 紧急测试</h2>
+          <span class="emergency-badge">每日限1次</span>
+        </div>
+        <p class="emergency-desc">遇到紧急事件？无需登录即可快速测试一次。</p>
+        <form id="emergency-form">
+          <textarea id="emergency-question" name="question" maxlength="600" placeholder="请输入你要紧急判断的事情..." required></textarea>
+          <button id="emergency-btn" type="submit">紧急测试</button>
+        </form>
+        <section class="result-box" id="emergency-result-box" hidden>
+          <div class="result-head">
+            <h3>判断结果</h3>
+            <button id="emergency-copy-btn" class="btn-lite" type="button">复制结果</button>
+          </div>
+          <div class="terms-display" id="emergency-terms-display"></div>
+          <pre id="emergency-result-text"></pre>
+          <p class="meta" id="emergency-result-meta"></p>
+        </section>
+
+      
+
+      
+        <p class="emergency-tip">提示：紧急测试每天仅限1次，<a href="#" id="go-login-link">登录</a>可获得更多次数。</p>
+      </section>
+
+      
+      <section class="card" id="recharge-card" hidden>
+        <div class="result-head">
+          <h2>充值次数</h2>
+          <button id="close-recharge-btn" class="btn-lite" type="button">返回</button>
+        </div>
+        <div class="recharge-packages">
+          <h3>选择套餐</h3>
+          <div class="package-list" id="package-list"></div>
+        </div>
+        <div class="recharge-contact">
+          <h3>联系方式</h3>
+          <p>请添加客服微信：<strong>your_wechat_id</strong></p>
+          <p>或发送邮件至：<strong>support@example.com</strong></p>
+          <p class="recharge-note">备注您的用户名和选择的套餐，我们将尽快为您充值。</p>
+        </div>
+      </section>
+
+
+
+      <section class="card" id="app-card" hidden>
+        <div class="top-bar">
+          <p id="whoami"></p>
+          <button id="logout-btn" class="btn-lite" type="button">退出</button>
+        </div>
+
+                <div class="usage" id="usage-line"></div>
+        <button id="recharge-entry-btn" class="btn-lite" type="button" style="margin-top: 8px;">+ 增加次数</button>
+
+        <form id="predict-form">
+          <label for="question">请输入你要判断的事情</label>
+          <textarea id="question" name="question" maxlength="600" placeholder="例如：这个月是否适合我启动新项目合作？" required></textarea>
+          <button id="submit-btn" type="submit">开始判断</button>
+        </form>
+
+        <section class="result-box" id="result-box" hidden>
+          <div class="result-head">
+            <h2>判断结果</h2>
+            <button id="copy-btn" class="btn-lite" type="button">复制结果</button>
+          </div>
+          <div class="terms-display" id="terms-display"></div>
+          <pre id="result-text"></pre>
+          <p class="meta" id="result-meta"></p>
+        </section>
+      </section>
+
+      <section class="card" id="history-card" hidden>
+        <div class="result-head">
+          <h2>历史记录</h2>
+          <button id="refresh-history-btn" class="btn-lite" type="button">刷新</button>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </section>
+
+      <section class="card" id="admin-card" hidden>
+        <div class="admin-nav">
+          <button class="admin-tab active" data-panel="config">配置</button>
+          <button class="admin-tab" data-panel="users">用户</button>
+          <button class="admin-tab" data-panel="stats">统计</button>
+          <button class="admin-tab" data-panel="logs">日志</button>
+          <button class="admin-tab" data-panel="backup">备份</button>
+        </div>
+
+        <div id="admin-config" class="admin-panel">
+          <h3>模型配置</h3>
+          <form id="config-form" class="grid-form">
+            <label for="baseUrl">DeepSeek Base URL</label>
+            <input id="baseUrl" name="baseUrl" type="text" required>
+            <label for="model">Model</label>
+            <input id="model" name="model" type="text" required>
+            <label for="apiKey">API Key</label>
+            <input id="apiKey" name="apiKey" type="text" required>
+            <button id="save-config-btn" type="submit">保存配置</button>
+          </form>
+        </div>
+
+        <div id="admin-users" class="admin-panel hidden">
+          <h3>用户充值</h3>
+          <form id="recharge-form" class="grid-form">
+            <label for="target-user-select">选择用户</label>
+            <select id="target-user-select" name="userId" required></select>
+            <label for="credits">充值次数</label>
+            <input id="credits" name="credits" type="number" min="1" required>
+            <label for="recharge-remark">备注</label>
+            <input id="recharge-remark" name="remark" type="text" placeholder="可选">
+            <button id="recharge-btn" type="submit">执行充值</button>
+          </form>
+
+          <h3>用户列表</h3>
+          <button id="refresh-users-btn" class="btn-lite" type="button">刷新用户列表</button>
+          <div id="users-list" class="history-list"></div>
+        </div>
+
+        <div id="admin-stats" class="admin-panel hidden">
+          <h3>系统统计</h3>
+          <div id="stats-display" class="stats-grid"></div>
+        </div>
+
+        <div id="admin-logs" class="admin-panel hidden">
+          <h3>访问日志</h3>
+          <div id="logs-list" class="history-list"></div>
+        </div>
+
+        <div id="admin-backup" class="admin-panel hidden">
+          <h3>数据备份</h3>
+          <button id="backup-btn" type="button">下载备份</button>
+
+          <h3>数据恢复</h3>
+          <div class="restore-section">
+            <input type="file" id="restore-file" accept=".json">
+            <label class="btn-lite" for="restore-file">选择备份文件</label>
+            <div id="restore-preview" class="restore-preview hidden"></div>
+            <button id="restore-btn" type="button" disabled class="danger-btn">恢复数据</button>
+            <p class="warning">警告：恢复操作将覆盖当前所有数据，此操作不可逆！</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="notice">
+        <p>提示：本系统采用DeepSeek-v4-pro支持，仅用于决策参考，请结合现实条件与专业意见综合判断。</p>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
