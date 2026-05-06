@@ -904,7 +904,22 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  if (url.pathname === "/" || url.pathname === "/index.html") {
+  if (url.pathname === "/") {
+    const filePath = path.join(__dirname, "public", "home.html");
+    fs.readFile(filePath, (err, content) => {
+      if (err) {
+        res.writeHead(500);
+        res.end("Error loading home.html");
+      } else {
+        res.setHeader("Content-Type", "text/html; charset=utf-8");
+        res.writeHead(200);
+        res.end(content);
+      }
+    });
+    return;
+  }
+
+  if (url.pathname === "/index.html") {
     const filePath = path.join(__dirname, "public", "index.html");
     fs.readFile(filePath, (err, content) => {
       if (err) {

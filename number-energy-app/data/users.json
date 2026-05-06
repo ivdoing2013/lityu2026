@@ -1,0 +1,13 @@
+{
+  "users": [
+    {
+      "username": "ivdoing",
+      "password": "15bc80233287784c0d2ebde75f9aeb25270a931e5365f890f9d4f6aaa7cfec6c",
+      "token": "7788722b60f9550e4819ae9f1b1c5389cc83140c9dc89a6ae17a66ab433b2528",
+      "createdAt": "2026-05-04T17:16:44.629Z"
+    }
+  ],
+  "admins": [
+    "admin"
+  ]
+}

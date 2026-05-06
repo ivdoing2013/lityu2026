@@ -1,3 +1,13 @@
+function goHome() {
+    // 直接跳转到统一入口（数字能量 8899 端口）
+    window.location.href = "http://" + window.location.hostname + ":8899/";
+}
+
+function goToShuzi() {
+    // 直接跳转到数字能量页面
+    window.location.href = "http://" + window.location.hostname + ":8899/index.html";
+}
+
 const authCard = document.getElementById("auth-card");
 const appCard = document.getElementById("app-card");
 const adminCard = document.getElementById("admin-card");
@@ -137,7 +147,7 @@ funcTabs.forEach(tab => {
       tab.classList.add("active");
       toast("马前刻功能已启用", "success");
     } else if (func === "shuzi") {
-      window.open("http://43.154.173.200:8899/index.html", "_blank");
+      goToShuzi();
     }
   });
 });

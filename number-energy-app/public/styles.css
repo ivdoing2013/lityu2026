@@ -876,6 +876,24 @@ body {
     margin-bottom: 10px;
 }
 
+.home-btn {
+    color: #FFD700;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    padding: 5px 12px;
+    border-radius: 5px;
+    background: rgba(255, 215, 0, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.home-btn:hover {
+    background: rgba(255, 215, 0, 0.2);
+    border-color: rgba(255, 215, 0, 0.5);
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
 .user-link {
     color: var(--dunhuang-gold);
     text-decoration: none;
